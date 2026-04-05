@@ -9,88 +9,196 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* ── Page Layout ── */
+
+    /* ══════════════════════════════════════════
+       APPLY PAGE — LAYOUT
+    ══════════════════════════════════════════ */
     .apply-page {
       min-height: 100vh;
-      padding: 100px 1rem 60px;
+      padding: 0 1rem 80px;
       background: var(--navy);
+      position: relative;
     }
+
+    /* Radial glow behind header */
+    .apply-page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 420px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(46,95,232,0.18) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .apply-wrapper {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
+
+    /* ── Header ── */
     .apply-header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      padding: 110px 0 44px;
     }
+
+    .apply-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(46,95,232,0.12);
+      border: 1px solid rgba(46,95,232,0.25);
+      border-radius: 100px;
+      padding: 5px 14px 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 20px;
+    }
+    .apply-eyebrow .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3ddc84;
+      box-shadow: 0 0 6px #3ddc84;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
     .apply-header h1 {
       font-family: var(--font-display);
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: clamp(32px, 5vw, 52px);
       font-weight: 800;
       color: #fff;
-      line-height: 1.15;
-      margin-bottom: 0.75rem;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
     }
-    .apply-header h1 em { font-style: italic; color: var(--accent2); }
+    .apply-header h1 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
     .apply-header p {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
     }
+
+    /* Batch info pills */
+    .batch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .batch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(232,237,245,0.6);
+    }
+    .batch-pill svg { opacity: 0.5; }
 
     /* ── Form Card ── */
     .form-card {
-      background: #f5f4f0;
-      border-radius: 16px;
+      background: #f4f3ef;
+      border-radius: 20px;
       overflow: hidden;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.06) inset,
+        0 32px 80px rgba(0,0,0,0.5),
+        0 2px 0 rgba(255,255,255,0.04);
     }
 
     /* ── Section Block ── */
     .form-section {
-      padding: 28px 28px 24px;
-      border-bottom: 1px solid #e2e0da;
+      padding: 32px 32px 28px;
+      border-bottom: 1px solid #e5e3dd;
+      position: relative;
     }
     .form-section:last-child { border-bottom: none; }
+    @media (max-width: 520px) {
+      .form-section { padding: 24px 20px 20px; }
+    }
 
-    .section-label {
+    /* Section header row */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: #fff;
+      background: #1a3580;
+      border-radius: 5px;
+      padding: 3px 7px;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .section-title {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #8a8880;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: #7a7874;
+      flex: 1;
     }
-    .section-hint {
-      font-size: 12px;
-      color: #8a8880;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-    .section-label .badge {
-      background: #e2e0da;
-      color: #8a8880;
-      padding: 2px 7px;
-      border-radius: 4px;
+    .section-badge {
+      background: #e8e6e0;
+      color: #9a9690;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
       font-size: 9px;
       letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .section-req { color: #c0392b; font-size: 12px; }
+
+    .section-hint {
+      font-size: 12.5px;
+      color: #8a8880;
+      margin-bottom: 20px;
+      margin-top: -8px;
+      line-height: 1.6;
     }
 
-    /* ── Field ── */
+    /* ── Fields ── */
     .field { margin-bottom: 16px; }
     .field:last-child { margin-bottom: 0; }
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #3a3835;
-      margin-bottom: 6px;
-      letter-spacing: 0.01em;
+      margin-bottom: 7px;
+      letter-spacing: 0.015em;
     }
-    .field label .req, .section-label .req { color: #c0392b; margin-left: 2px; }
-    .field label .opt { color: #8a8880; font-weight: 400; font-size: 11px; margin-left: 4px; }
+    .field label .req { color: #c0392b; margin-left: 2px; }
+    .field label .opt { color: #aaa9a5; font-weight: 400; font-size: 10.5px; margin-left: 4px; }
 
     .field input[type="text"],
     .field input[type="email"],
@@ -100,38 +208,41 @@
     .field textarea {
       width: 100%;
       background: #fff;
-      border: 1px solid #dedad5;
-      border-radius: 8px;
-      padding: 10px 13px;
+      border: 1.5px solid #dedad5;
+      border-radius: 9px;
+      padding: 11px 14px;
       font-family: var(--font-body);
       font-size: 14px;
-      color: #3a3835;
+      color: #2e2c28;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
       -webkit-appearance: none;
       appearance: none;
     }
     .field input::placeholder,
-    .field textarea::placeholder { color: #b8b5b0; }
+    .field textarea::placeholder { color: #c4c1bc; }
+
     .field input:focus,
     .field select:focus,
-    .field textarea:focus { border-color: var(--accent); }
+    .field textarea:focus {
+      border-color: #1a3580;
+      box-shadow: 0 0 0 3px rgba(26,53,128,0.1);
+    }
 
     .field select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8880' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 13px center;
-      padding-right: 36px;
+      background-position: right 14px center;
+      padding-right: 38px;
       cursor: pointer;
     }
-
     .field textarea {
       resize: vertical;
       min-height: 90px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
-    /* ── Two columns ── */
+    /* Two-column grid */
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -139,204 +250,318 @@
     }
     @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
 
-    /* ── Char counter ── */
+    /* Char counter */
     .char-count {
       text-align: right;
-      font-size: 11px;
-      color: #b8b5b0;
-      margin-top: 4px;
-    }
-
-    /* ── Stage Toggle ── */
-    .stage-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .stage-btn {
-      padding: 7px 16px;
-      border-radius: 8px;
-      border: 1px solid #dedad5;
-      background: #fff;
-      font-family: var(--font-body);
-      font-size: 13px;
-      color: #6b6865;
-      cursor: pointer;
-      transition: all 0.18s;
-      font-weight: 500;
-    }
-    .stage-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .stage-btn.active {
-      background: #1a3580;
-      border-color: #1a3580;
-      color: #fff;
+      font-size: 10.5px;
+      color: #c4c1bc;
+      margin-top: 5px;
+      font-family: var(--font-mono);
     }
 
     /* ── Pitch Deck tabs ── */
     .pitch-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 0;
-      border: 1px solid #dedad5;
-      border-radius: 8px;
+      border: 1.5px solid #dedad5;
+      border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      background: #fff;
     }
     .pitch-tab {
-      padding: 10px;
-      text-align: center;
-      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: #6b6865;
+      color: #8a8880;
       cursor: pointer;
-      background: #fff;
+      background: transparent;
       border: none;
-      transition: all 0.18s;
+      transition: all 0.2s;
       font-family: var(--font-body);
+      border-right: 1.5px solid #dedad5;
     }
-    .pitch-tab:not(:last-child) { border-right: 1px solid #dedad5; }
-    .pitch-tab.active { background: #1a3580; color: #fff; }
+    .pitch-tab:last-child { border-right: none; }
+    .pitch-tab svg { flex-shrink: 0; transition: opacity 0.2s; }
+    .pitch-tab:hover { color: #1a3580; background: rgba(26,53,128,0.04); }
+    .pitch-tab.active {
+      background: #1a3580;
+      color: #fff;
+      border-right-color: #1a3580;
+    }
+    .pitch-tab.active svg { opacity: 1; }
 
+    /* Dropzone */
     .dropzone {
-      border: 1.5px dashed #dedad5;
-      border-radius: 8px;
-      padding: 28px 20px;
+      border: 2px dashed #dedad5;
+      border-radius: 10px;
+      padding: 32px 24px;
       text-align: center;
       cursor: pointer;
       background: #faf9f7;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .dropzone:hover { border-color: var(--accent); }
-    .dropzone svg { margin: 0 auto 10px; color: #b8b5b0; }
-    .dropzone p { font-size: 13px; font-weight: 600; color: #5a5855; margin-bottom: 3px; }
+    .dropzone:hover {
+      border-color: #1a3580;
+      background: rgba(26,53,128,0.03);
+      box-shadow: 0 0 0 4px rgba(26,53,128,0.06);
+    }
+    .dropzone-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: #eeecea;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      color: #9a9690;
+      transition: background 0.2s, color 0.2s;
+    }
+    .dropzone:hover .dropzone-icon { background: #1a3580; color: #fff; }
+    .dropzone p { font-size: 13px; font-weight: 600; color: #4a4845; margin-bottom: 4px; }
     .dropzone span { font-size: 11px; color: #b8b5b0; }
 
-    .dropzone-hidden { display: none; }
     .link-input-wrap { display: none; }
     .link-input-wrap.visible { display: block; }
+
+    #file-name {
+      font-size: 12px;
+      color: #3a9e68;
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 500;
+    }
 
     /* ── Add button ── */
     .btn-add {
       width: 100%;
-      padding: 10px;
-      border: 1.5px dashed #dedad5;
-      border-radius: 8px;
+      padding: 11px;
+      border: 1.5px dashed #d4d1cb;
+      border-radius: 9px;
       background: transparent;
       font-family: var(--font-body);
-      font-size: 13px;
-      color: #6b6865;
-      cursor: pointer;
-      transition: all 0.18s;
-      margin-top: 14px;
-    }
-    .btn-add:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ── Metric pairs ── */
-    .metric-desc {
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
       color: #8a8880;
-      margin-bottom: 14px;
-      line-height: 1.55;
-    }
-    .metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; position: relative; }
-    .metric-row .remove-btn {
-      position: absolute;
-      right: -22px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
       cursor: pointer;
-      color: #c0bbb5;
+      transition: all 0.2s;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-add:hover {
+      border-color: #1a3580;
+      color: #1a3580;
+      background: rgba(26,53,128,0.04);
+    }
+
+    /* ── Metric rows ── */
+    .metric-desc {
+      font-size: 12.5px;
+      color: #8a8880;
+      margin-bottom: 16px;
+      margin-top: -8px;
+      line-height: 1.6;
+    }
+    #metrics-container { display: flex; flex-direction: column; gap: 8px; }
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 28px;
+      gap: 8px;
+      align-items: center;
+    }
+    .metric-row input {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #dedad5;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: #2e2c28;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .metric-row input::placeholder { color: #c4c1bc; }
+    .metric-row input:focus {
+      border-color: #1a3580;
+      box-shadow: 0 0 0 3px rgba(26,53,128,0.1);
+    }
+    .remove-btn {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: #eeecea;
+      cursor: pointer;
+      color: #b0ada8;
       font-size: 16px;
       line-height: 1;
-      padding: 2px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.18s;
+      flex-shrink: 0;
     }
-    .metric-row .remove-btn:hover { color: #c0392b; }
-    #metrics-container { padding-right: 20px; }
+    .remove-btn:hover { background: #fde8e8; color: #c0392b; }
 
     /* ── Member card ── */
     .member-card {
       background: #fff;
-      border: 1px solid #dedad5;
-      border-radius: 10px;
-      padding: 18px;
+      border: 1.5px solid #e2e0da;
+      border-radius: 12px;
+      padding: 20px;
       margin-bottom: 12px;
       position: relative;
+      transition: border-color 0.2s;
+    }
+    .member-card:focus-within { border-color: #b8c8f0; }
+    .member-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
     .member-title {
-      font-size: 11px;
-      font-weight: 600;
-      color: #8a8880;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: #9a9690;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
+      letter-spacing: 0.12em;
     }
     .member-remove {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: none;
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      background: #eeecea;
       border: none;
       cursor: pointer;
-      color: #c0bbb5;
-      font-size: 18px;
-      line-height: 1;
+      color: #b0ada8;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.18s;
     }
-    .member-remove:hover { color: #c0392b; }
+    .member-remove:hover { background: #fde8e8; color: #c0392b; }
 
-    /* ── Submit ── */
+    /* ── Submit area ── */
     .form-submit {
-      padding: 24px 28px;
-      background: #f5f4f0;
-      border-top: 1px solid #e2e0da;
+      padding: 28px 32px 32px;
+      background: linear-gradient(to bottom, #f4f3ef, #eceae4);
+      border-top: 1px solid #e5e3dd;
     }
+
     .btn-submit {
       width: 100%;
-      padding: 14px;
-      background: #1a3580;
+      padding: 16px;
+      background: linear-gradient(135deg, #1a3580 0%, #2148b0 100%);
       color: #fff;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: var(--font-body);
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: all 0.25s;
       letter-spacing: 0.01em;
-    }
-    .btn-submit:hover { background: var(--accent); }
-    .submit-note {
-      text-align: center;
-      font-size: 11px;
-      color: #b8b5b0;
-      margin-top: 10px;
-    }
-
-    /* ── Success overlay ── */
-    .success-msg {
-      display: none;
-      text-align: center;
-      padding: 60px 28px;
-    }
-    .success-msg.visible { display: block; }
-    .success-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #1a3580;
+      box-shadow: 0 4px 20px rgba(26,53,128,0.3);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 20px;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-submit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2e5fe8 0%, #1a3580 100%);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .btn-submit:hover::before { opacity: 1; }
+    .btn-submit:hover {
+      box-shadow: 0 6px 28px rgba(46,95,232,0.4);
+      transform: translateY(-1px);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit span { position: relative; z-index: 1; }
+    .btn-submit svg { position: relative; z-index: 1; }
+
+    .submit-note {
+      text-align: center;
+      font-size: 11px;
+      color: #b0ada8;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── Success screen ── */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 72px 32px 64px;
+    }
+    .success-msg.visible { display: block; animation: fadeUp 0.5s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .success-icon-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 24px;
+    }
+    .success-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(26,53,128,0.15);
+      animation: ring-expand 0.6s 0.2s ease both;
+    }
+    @keyframes ring-expand {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a3580, #2e5fe8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(26,53,128,0.3);
     }
     .success-msg h3 {
       font-family: var(--font-display);
-      font-size: 24px;
-      color: #1a3835;
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a1a1a;
       margin-bottom: 10px;
     }
-    .success-msg p { font-size: 14px; color: #6b6865; }
+    .success-msg p { font-size: 14px; color: #6b6865; line-height: 1.7; }
+    .success-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a3580;
+      border: 1.5px solid rgba(26,53,128,0.2);
+      border-radius: 8px;
+      padding: 9px 18px;
+      transition: all 0.2s;
+    }
+    .success-back:hover {
+      background: #1a3580;
+      color: #fff;
+      border-color: #1a3580;
+    }
+
   </style>
 </head>
 <body>
@@ -378,18 +603,36 @@
   <div class="apply-page">
     <div class="apply-wrapper">
 
+      <!-- HEADER -->
       <div class="apply-header">
-        <span class="eyebrow">Batch 2026.2 — Inscrições Abertas</span>
+        <div class="apply-eyebrow">
+          <span class="dot"></span>
+          Batch 2026.2 — Inscrições Abertas
+        </div>
         <h1>Inscreva sua <em>startup</em></h1>
         <p>Preencha o formulário abaixo para candidatar sua empresa ao Batch 2026.2 da Koinz Capital.</p>
+        <div class="batch-meta">
+          <span class="batch-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Encerra 30 Jun 2026
+          </span>
+          <span class="batch-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Vagas limitadas
+          </span>
+        </div>
       </div>
 
+      <!-- FORM CARD -->
       <div class="form-card">
         <form id="apply-form" novalidate>
 
-          <!-- SOBRE A STARTUP -->
+          <!-- 01 · SOBRE A STARTUP -->
           <div class="form-section">
-            <div class="section-label">Sobre a Startup</div>
+            <div class="section-head">
+              <span class="section-num">01</span>
+              <span class="section-title">Sobre a Startup</span>
+            </div>
 
             <div class="field">
               <label>Nome da startup <span class="req">*</span></label>
@@ -398,8 +641,8 @@
 
             <div class="field-row">
               <div class="field">
-                <label>Website ou LinkedIn<span class="req">*</span></label>
-                <input type="url" name="website" placeholder="https://suastartup.com.br" />
+                <label>Website ou LinkedIn <span class="req">*</span></label>
+                <input type="url" name="website" placeholder="https://suastartup.com.br" required />
               </div>
               <div class="field">
                 <label>Vertical / Setor <span class="req">*</span></label>
@@ -419,32 +662,46 @@
                 </select>
               </div>
             </div>
-
           </div>
 
-          <!-- PITCH DECK -->
+          <!-- 02 · PITCH DECK -->
           <div class="form-section">
-            <div class="section-label">Pitch Deck <span class="req">*</span></div>
+            <div class="section-head">
+              <span class="section-num">02</span>
+              <span class="section-title">Pitch Deck</span>
+              <span class="section-req">*</span>
+            </div>
 
             <div class="pitch-tabs">
-              <button type="button" class="pitch-tab active" id="tab-upload" onclick="switchPitchTab('upload')">Upload PDF</button>
-              <button type="button" class="pitch-tab" id="tab-link" onclick="switchPitchTab('link')">Link externo</button>
-              <button type="button" class="pitch-tab" id="tab-text" onclick="switchPitchTab('text')">Texto</button>
+              <button type="button" class="pitch-tab active" id="tab-upload" onclick="switchPitchTab('upload')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Upload PDF
+              </button>
+              <button type="button" class="pitch-tab" id="tab-link" onclick="switchPitchTab('link')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                Link externo
+              </button>
+              <button type="button" class="pitch-tab" id="tab-text" onclick="switchPitchTab('text')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                Texto
+              </button>
             </div>
 
             <div id="pitch-upload">
               <div class="dropzone" onclick="document.getElementById('pdf-input').click()">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                  <polyline points="14 2 14 8 20 8"/>
-                  <line x1="12" y1="18" x2="12" y2="12"/>
-                  <line x1="9" y1="15" x2="15" y2="15"/>
-                </svg>
+                <div class="dropzone-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                  </svg>
+                </div>
                 <p>Arraste ou clique para enviar</p>
                 <span>PDF até 20MB</span>
                 <input type="file" id="pdf-input" name="pitch_pdf" accept=".pdf" style="display:none" onchange="handleFileSelect(this)" />
               </div>
-              <p id="file-name" style="font-size:12px;color:#6b6865;margin-top:6px;text-align:center;"></p>
+              <p id="file-name"></p>
             </div>
 
             <div class="link-input-wrap" id="pitch-link">
@@ -456,33 +713,46 @@
             <div class="link-input-wrap" id="pitch-text">
               <div class="field">
                 <textarea name="pitch_text" rows="8" maxlength="3000" placeholder="Descreva sua empresa, o problema que resolve, a solução, mercado e diferenciais..." oninput="updateCount(this, 3000)"></textarea>
-                <span class="char-count" style="font-size:11px;color:#6b6865;text-align:right;display:block;margin-top:4px;">0/3000</span>
+                <div class="char-count">0 / 3000</div>
               </div>
             </div>
           </div>
 
-          <!-- BIG NUMBERS -->
+          <!-- 03 · BIG NUMBERS -->
           <div class="form-section">
-            <div class="section-label">Big Numbers <span class="badge">Livre</span></div>
+            <div class="section-head">
+              <span class="section-num">03</span>
+              <span class="section-title">Big Numbers</span>
+              <span class="section-badge">Livre</span>
+            </div>
             <p class="metric-desc">Compartilhe os números mais relevantes da sua operação. MRR, faturamento, clientes ativos, crescimento MoM, retenção, margem, captação prévia — o que fizer sentido para o seu estágio.</p>
 
             <div id="metrics-container">
               <div class="metric-row">
                 <input type="text" name="metric_name[]" placeholder="Ex: Faturamento" />
                 <input type="text" name="metric_value[]" placeholder="Ex: R$ 45.000/mês" />
+                <div style="width:28px"></div>
               </div>
             </div>
-            <button type="button" class="btn-add" onclick="addMetric()">+ Adicionar métrica</button>
+            <button type="button" class="btn-add" onclick="addMetric()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Adicionar métrica
+            </button>
           </div>
 
-          <!-- EQUIPE -->
+          <!-- 04 · EQUIPE -->
           <div class="form-section">
-            <div class="section-label">Equipe</div>
-            <p class="section-hint">Para equipes com mais de 2 integrantes, inclua apenas os fundadores.<br>No mini currículo de cada um, informe sua participação no cap table.</p>
+            <div class="section-head">
+              <span class="section-num">04</span>
+              <span class="section-title">Equipe</span>
+            </div>
+            <p class="section-hint">Para equipes com mais de 2 integrantes, inclua apenas os fundadores.<br>No mini currículo, informe a participação no cap table de cada um.</p>
 
             <div id="members-container">
               <div class="member-card" data-index="1">
-                <div class="member-title">Membro 1</div>
+                <div class="member-card-header">
+                  <span class="member-title">Fundador 1</span>
+                </div>
                 <div class="field-row">
                   <div class="field">
                     <label>Nome completo <span class="req">*</span></label>
@@ -499,34 +769,45 @@
                 </div>
                 <div class="field">
                   <label>Mini currículo <span class="req">*</span></label>
-                  <textarea name="member_bio[]" placeholder="Experiências relevantes, formação, empresas anteriores..." maxlength="300" oninput="updateCount(this, 300)" required></textarea>
-                  <div class="char-count">0/300</div>
+                  <textarea name="member_bio[]" placeholder="Experiências relevantes, formação, empresas anteriores, % no cap table..." maxlength="300" oninput="updateCount(this, 300)" required></textarea>
+                  <div class="char-count">0 / 300</div>
                 </div>
               </div>
             </div>
-            <button type="button" class="btn-add" onclick="addMember()">+ Adicionar membro</button>
+
+            <button type="button" class="btn-add" onclick="addMember()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Adicionar fundador
+            </button>
           </div>
 
-          <!-- CONTEXTO ESTRATÉGICO -->
-          <div class="form-section"> 
-            <div class="section-label">Contexto Estratégico <span class="badge">Livre</span></div>
-
-            <div class="field">
-              <label>Principais desafios atuais <span class="opt"></span></label>
-              <textarea name="challenges" placeholder="Quais são os maiores obstáculos que a startup enfrenta hoje?" maxlength="400" oninput="updateCount(this, 400)" required style="min-height:100px;"></textarea>
-              <div class="char-count">0/400</div>
-            </div>
-
-            <div class="field">
-              <label>Objetivos com o apoio da Koinz Capital <span class="opt"></span></label>
-              <textarea name="objectives" placeholder="O que você espera alcançar com o apoio da Koinz Capital?" maxlength="400" oninput="updateCount(this, 400)" required style="min-height:100px;"></textarea>
-              <div class="char-count">0/400</div>
-            </div>
-          </div>
-
-          <!-- CONTATO -->
+          <!-- 05 · CONTEXTO ESTRATÉGICO -->
           <div class="form-section">
-            <div class="section-label">Contato</div>
+            <div class="section-head">
+              <span class="section-num">05</span>
+              <span class="section-title">Contexto Estratégico</span>
+              <span class="section-badge">Livre</span>
+            </div>
+
+            <div class="field">
+              <label>Principais desafios atuais</label>
+              <textarea name="challenges" placeholder="Quais são os maiores obstáculos que a startup enfrenta hoje?" maxlength="400" oninput="updateCount(this, 400)" style="min-height:100px;"></textarea>
+              <div class="char-count">0 / 400</div>
+            </div>
+
+            <div class="field">
+              <label>Objetivos com o apoio da Koinz Capital</label>
+              <textarea name="objectives" placeholder="O que você espera alcançar com o apoio da Koinz Capital?" maxlength="400" oninput="updateCount(this, 400)" style="min-height:100px;"></textarea>
+              <div class="char-count">0 / 400</div>
+            </div>
+          </div>
+
+          <!-- 06 · CONTATO -->
+          <div class="form-section">
+            <div class="section-head">
+              <span class="section-num">06</span>
+              <span class="section-title">Contato</span>
+            </div>
 
             <div class="field-row">
               <div class="field">
@@ -538,7 +819,6 @@
                 <input type="email" name="contact_email" placeholder="founder@startup.com" required />
               </div>
             </div>
-
             <div class="field">
               <label>WhatsApp <span class="req">*</span></label>
               <input type="tel" name="contact_whatsapp" placeholder="(31) 99999-9999" required />
@@ -547,22 +827,31 @@
 
           <!-- SUBMIT -->
           <div class="form-submit">
-            <button type="submit" class="btn-submit">Enviar inscrição</button>
-            <p class="submit-note">Ao enviar, você concorda com nossa política de privacidade.</p>
+            <button type="submit" class="btn-submit">
+              <span>Enviar inscrição</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <p class="submit-note">Ao enviar, você concorda com nossa política de privacidade.<br>Não compartilhamos seus dados com terceiros.</p>
           </div>
 
         </form>
 
         <!-- SUCCESS -->
         <div class="success-msg" id="success-msg">
-          <div class="success-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+          <div class="success-icon-wrap">
+            <div class="success-ring"></div>
+            <div class="success-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
           </div>
           <h3>Inscrição enviada!</h3>
           <p>Recebemos sua candidatura para o Batch 2026.2.<br>Nossa equipe entrará em contato em até 5 dias úteis.</p>
-          <a href="index.html" style="display:inline-block;margin-top:24px;font-size:13px;color:var(--accent);">← Voltar para o site</a>
+          <a href="index.html" class="success-back">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Voltar para o site
+          </a>
         </div>
       </div>
 
@@ -578,7 +867,7 @@
       document.getElementById('mobile-menu').classList.toggle('open');
     });
 
-    // Pitch deck tab switch
+    // Pitch tab switch
     function switchPitchTab(tab) {
       ['upload', 'link', 'text'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
@@ -597,11 +886,11 @@
     // Char counter
     function updateCount(el, max) {
       const counter = el.parentElement.querySelector('.char-count');
-      if (counter) counter.textContent = el.value.length + '/' + max;
+      if (counter) counter.textContent = el.value.length + ' / ' + max;
     }
 
     // Add metric row
-    let metricCount = 2;
+    let metricCount = 1;
     function addMetric() {
       metricCount++;
       const container = document.getElementById('metrics-container');
@@ -623,8 +912,10 @@
       const card = document.createElement('div');
       card.className = 'member-card';
       card.innerHTML = `
-        <div class="member-title">Membro ${memberCount}</div>
-        <button type="button" class="member-remove" onclick="this.parentElement.remove()">×</button>
+        <div class="member-card-header">
+          <span class="member-title">Fundador ${memberCount}</span>
+          <button type="button" class="member-remove" onclick="this.closest('.member-card').remove()">×</button>
+        </div>
         <div class="field-row">
           <div class="field">
             <label>Nome completo <span class="req">*</span></label>
@@ -641,8 +932,8 @@
         </div>
         <div class="field">
           <label>Mini currículo <span class="req">*</span></label>
-          <textarea name="member_bio[]" placeholder="Experiências relevantes, formação, empresas anteriores..." maxlength="300" oninput="updateCount(this, 300)"></textarea>
-          <div class="char-count">0/300</div>
+          <textarea name="member_bio[]" placeholder="Experiências relevantes, formação, empresas anteriores, % no cap table..." maxlength="300" oninput="updateCount(this, 300)"></textarea>
+          <div class="char-count">0 / 300</div>
         </div>
       `;
       container.appendChild(card);
@@ -652,14 +943,13 @@
     document.getElementById('apply-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const activeTab = document.querySelector('.pitch-tab.active').id.replace('tab-', '');
-      const hasPdf = activeTab === 'upload' && document.getElementById('pdf-input').files.length > 0;
-      const hasLink = activeTab === 'link' && document.querySelector('[name="pitch_link"]').value.trim();
-      const hasText = activeTab === 'text' && document.querySelector('[name="pitch_text"]').value.trim();
+      const hasPdf  = activeTab === 'upload' && document.getElementById('pdf-input').files.length > 0;
+      const hasLink = activeTab === 'link'   && document.querySelector('[name="pitch_link"]').value.trim();
+      const hasText = activeTab === 'text'   && document.querySelector('[name="pitch_text"]').value.trim();
       if (!hasPdf && !hasLink && !hasText) {
         alert('Por favor, envie o Pitch Deck (PDF, link ou texto).');
         return;
       }
-      // Show success
       this.style.display = 'none';
       document.getElementById('success-msg').classList.add('visible');
       window.scrollTo({ top: 0, behavior: 'smooth' });
